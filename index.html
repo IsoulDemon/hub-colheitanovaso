@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colheita no Vaso — Acesso</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a4a2e 0%, #0f3320 50%, #1e5c38 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%234caf80' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* Folhas decorativas */
+  .leaf {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0.12;
+    animation: floatLeaf 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes floatLeaf {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-18px) rotate(8deg); }
+    66% { transform: translateY(10px) rotate(-8deg); }
+  }
+
+  /* Card de login */
+  .login-card {
+    background: #fdf6ec;
+    border-radius: 28px;
+    padding: 3rem 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    position: relative;
+    animation: cardIn 0.6s ease;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .login-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #2d7a4f, #f4a62a, #4caf80);
+    border-radius: 28px 28px 0 0;
+  }
+
+  .logo-area {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .logo-icon {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 0.6rem;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .logo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #1a4a2e;
+    line-height: 1.1;
+  }
+
+  .logo-title span {
+    color: #f4a62a;
+    display: block;
+  }
+
+  .logo-sub {
+    font-size: 0.85rem;
+    color: #3d5a42;
+    margin-top: 0.4rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(45,122,79,0.15);
+    margin: 1.5rem 0;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #2d7a4f;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  .input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.85rem 1rem 0.85rem 2.8rem;
+    border: 2px solid rgba(45,122,79,0.2);
+    border-radius: 14px;
+    font-size: 1rem;
+    font-family: 'Nunito', sans-serif;
+    color: #1c2b1e;
+    background: #fff;
+    transition: all 0.25s;
+    outline: none;
+  }
+
+  .form-input:focus {
+    border-color: #2d7a4f;
+    box-shadow: 0 0 0 3px rgba(45,122,79,0.12);
+  }
+
+  .form-input.error {
+    border-color: #e53935;
+    box-shadow: 0 0 0 3px rgba(229,57,53,0.1);
+  }
+
+  .toggle-pass {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: #888;
+    padding: 0;
+  }
+
+  .btn-login {
+    width: 100%;
+    background: linear-gradient(135deg, #2d7a4f, #1a4a2e);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 1rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(26,74,46,0.4);
+    background: linear-gradient(135deg, #35905c, #1a4a2e);
+  }
+
+  .btn-login:active { transform: translateY(0); }
+
+  .btn-login.loading {
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  /* Mensagem de erro */
+  .error-msg {
+    display: none;
+    background: #fff5f5;
+    border: 1px solid #fed7d7;
+    border-left: 4px solid #e53935;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-size: 0.88rem;
+    color: #c62828;
+    font-weight: 700;
+    margin-top: 1rem;
+    animation: shake 0.4s ease;
+  }
+
+  .error-msg.show { display: flex; align-items: center; gap: 0.5rem; }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  /* Tentativas */
+  .attempts-msg {
+    font-size: 0.8rem;
+    color: #e53935;
+    text-align: center;
+    margin-top: 0.5rem;
+    font-weight: 700;
+    display: none;
+  }
+
+  .attempts-msg.show { display: block; }
+
+  /* Bloqueio */
+  .blocked-msg {
+    display: none;
+    background: #fff5f5;
+    border: 2px solid #e53935;
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    color: #c62828;
+    font-weight: 700;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .blocked-msg.show { display: block; }
+
+  .footer-login {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.78rem;
+    color: #888;
+  }
+
+  .footer-login strong { color: #2d7a4f; }
+</style>
+</head>
+<body>
+
+<span class="leaf" style="top:8%;left:4%;animation-delay:0s">🍃</span>
+<span class="leaf" style="top:15%;right:6%;animation-delay:2s">🌿</span>
+<span class="leaf" style="bottom:12%;left:8%;animation-delay:4s">🌱</span>
+<span class="leaf" style="bottom:20%;right:4%;animation-delay:1s">🍀</span>
+<span class="leaf" style="top:50%;left:2%;animation-delay:3s">🌿</span>
+<span class="leaf" style="top:40%;right:3%;animation-delay:5s">🍃</span>
+
+<div class="login-card">
+  <div class="logo-area">
+    <span class="logo-icon">🌱</span>
+    <div class="logo-title">Colheita<span>no Vaso</span></div>
+    <div class="logo-sub">Área do Aluno</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="form-group">
+    <label class="form-label" for="usuario">👤 Usuário</label>
+    <div class="input-wrap">
+      <span class="input-icon">👤</span>
+      <input class="form-input" type="text" id="usuario" placeholder="Digite seu usuário" autocomplete="username" spellcheck="false">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="senha">🔒 Senha</label>
+    <div class="input-wrap">
+      <span class="input-icon">🔒</span>
+      <input class="form-input" type="password" id="senha" placeholder="Digite sua senha" autocomplete="current-password">
+      <button class="toggle-pass" onclick="toggleSenha()" type="button" id="toggleBtn">👁️</button>
+    </div>
+  </div>
+
+  <button class="btn-login" onclick="fazerLogin()" id="btnLogin">
+    🌿 Entrar na Plataforma
+  </button>
+
+  <div class="error-msg" id="errorMsg">
+    <span>❌</span>
+    <span id="errorText">Usuário ou senha incorretos.</span>
+  </div>
+
+  <div class="attempts-msg" id="attemptsMsg"></div>
+
+  <div class="blocked-msg" id="blockedMsg">
+    🔒 Acesso bloqueado por 30 segundos.<br>Muitas tentativas incorretas.
+  </div>
+
+  <div class="footer-login">
+    <strong>Colheita no Vaso</strong> — Método de Cultivo em Casa
+  </div>
+</div>
+
+<script>
+  const USUARIO_CORRETO = 'Aluno2245';
+  const SENHA_CORRETA   = 'Soualuno2026!';
+  const MAX_TENTATIVAS  = 5;
+  const BLOQUEIO_MS     = 30000;
+
+  let tentativas = 0;
+  let bloqueado  = false;
+
+  function fazerLogin() {
+    if (bloqueado) return;
+
+    const usuario = document.getElementById('usuario').value.trim();
+    const senha   = document.getElementById('senha').value;
+    const btnLogin = document.getElementById('btnLogin');
+
+    // Limpar erros anteriores
+    document.getElementById('errorMsg').classList.remove('show');
+    document.getElementById('usuario').classList.remove('error');
+    document.getElementById('senha').classList.remove('error');
+
+    if (!usuario || !senha) {
+      mostrarErro('Preencha o usuário e a senha.');
+      if (!usuario) document.getElementById('usuario').classList.add('error');
+      if (!senha)   document.getElementById('senha').classList.add('error');
+      return;
+    }
+
+    // Simular carregamento
+    btnLogin.classList.add('loading');
+    btnLogin.textContent = '⏳ Verificando...';
+
+    setTimeout(() => {
+      if (usuario === USUARIO_CORRETO && senha === SENHA_CORRETA) {
+        // Login correto!
+        btnLogin.textContent = '✅ Acesso liberado! Entrando...';
+        btnLogin.style.background = 'linear-gradient(135deg, #2e7d32, #1b5e20)';
+        setTimeout(() => {
+          window.location.href = 'colheita-no-vaso.html';
+        }, 800);
+      } else {
+        // Login incorreto
+        tentativas++;
+        btnLogin.classList.remove('loading');
+        btnLogin.innerHTML = '🌿 Entrar na Plataforma';
+
+        document.getElementById('usuario').classList.add('error');
+        document.getElementById('senha').classList.add('error');
+
+        if (tentativas >= MAX_TENTATIVAS) {
+          // Bloquear
+          bloqueado = true;
+          document.getElementById('errorMsg').classList.remove('show');
+          document.getElementById('attemptsMsg').classList.remove('show');
+          document.getElementById('blockedMsg').classList.add('show');
+          document.getElementById('btnLogin').disabled = true;
+          document.getElementById('btnLogin').style.opacity = '0.5';
+
+          let restante = BLOQUEIO_MS / 1000;
+          const timer = setInterval(() => {
+            restante--;
+            document.getElementById('blockedMsg').innerHTML =
+              `🔒 Acesso bloqueado. Aguarde <strong>${restante}s</strong> para tentar novamente.`;
+            if (restante <= 0) {
+              clearInterval(timer);
+              bloqueado = false;
+              tentativas = 0;
+              document.getElementById('blockedMsg').classList.remove('show');
+              document.getElementById('btnLogin').disabled = false;
+              document.getElementById('btnLogin').style.opacity = '1';
+              document.getElementById('usuario').classList.remove('error');
+              document.getElementById('senha').classList.remove('error');
+            }
+          }, 1000);
+        } else {
+          const restam = MAX_TENTATIVAS - tentativas;
+          mostrarErro('Usuário ou senha incorretos.');
+          const attMsg = document.getElementById('attemptsMsg');
+          attMsg.textContent = `⚠️ ${restam} tentativa${restam > 1 ? 's' : ''} restante${restam > 1 ? 's' : ''} antes do bloqueio.`;
+          attMsg.classList.add('show');
+        }
+      }
+    }, 700);
+  }
+
+  function mostrarErro(texto) {
+    const msg = document.getElementById('errorMsg');
+    document.getElementById('errorText').textContent = texto;
+    msg.classList.add('show');
+  }
+
+  function toggleSenha() {
+    const input = document.getElementById('senha');
+    const btn   = document.getElementById('toggleBtn');
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁️';
+    }
+  }
+
+  // Enter para login
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') fazerLogin();
+  });
+</script>
+</body>
+</html>
